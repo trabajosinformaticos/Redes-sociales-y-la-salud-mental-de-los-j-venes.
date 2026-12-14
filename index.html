@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a35">
+<meta name="description" content="Proyecto escolar: redes sociales y salud mental de los jóvenes.">
+<title>Conexión consciente | Redes sociales y salud mental</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{
+ --ink:#10234a;--navy:#081b43;--blue:#176bff;--blue2:#3da5ff;--sky:#dff3ff;
+ --cyan:#00c8e8;--paper:#f4f9ff;--muted:#5e7194;--line:#d9e8fb;
+ --white:#fff;--shadow:0 22px 60px rgba(20,83,170,.13);--r:26px
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",sans-serif;color:var(--ink);background:var(--paper);line-height:1.7;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 8% 5%,#c9e9ff 0,transparent 33%),radial-gradient(ellipse at 95% 28%,#d9faff 0,transparent 30%),linear-gradient(135deg,#f8fbff,#edf6ff 55%,#f8fcff)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(#9bbde0 1px,transparent 1px);background-size:24px 24px;opacity:.2;mask-image:linear-gradient(to bottom,black,transparent 75%)}
+.progress{position:fixed;top:0;left:0;height:6px;width:11.11%;background:linear-gradient(90deg,#176bff,#00c8e8,#7c5cff);box-shadow:0 0 20px #248cff88;z-index:200;transition:width .35s}
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.88);backdrop-filter:blur(18px);border-bottom:1px solid #d8e8fa;box-shadow:0 5px 25px #123f7510}
+.nav{max-width:1240px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{border:0;background:none;color:var(--navy);font:800 14px Manrope;letter-spacing:.07em;display:flex;align-items:center;gap:10px;cursor:pointer}
+.brand-mark{width:36px;height:36px;border-radius:13px;background:linear-gradient(135deg,#176bff,#00c8e8);display:grid;place-items:center;color:white;font-weight:900;box-shadow:0 8px 20px #176bff55}
+.links{display:flex;gap:4px;list-style:none;flex-wrap:wrap}
+.links button,.drawer button{border:1px solid transparent;background:transparent;color:#607493;padding:8px 10px;border-radius:999px;font:700 11px "DM Sans";cursor:pointer;transition:.2s}
+.links button:hover,.links button.active,.drawer button.active{color:white;background:linear-gradient(100deg,#176bff,#299cff);box-shadow:0 6px 16px #176bff33}
+.menu{display:none;border:1px solid #cfe2fa;background:#edf6ff;color:var(--blue);border-radius:13px;padding:9px 12px;font-size:20px}
+.drawer{display:none;padding:8px 20px 18px;gap:5px;background:#fff}.drawer.open{display:grid}.drawer button{text-align:left;border-radius:12px}
+main{max-width:1240px;margin:auto;padding:30px 22px 76px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 18px;border:1px solid #d9e8fb;border-radius:18px;background:#fff;margin-bottom:25px;box-shadow:0 9px 28px #214f8510}
+.counter{font:800 11px Manrope;letter-spacing:.1em;color:var(--blue)}
+.dots{display:flex;gap:6px}.dots span{height:7px;width:17px;border-radius:9px;background:#dce9f8;transition:.25s}.dots span.active{width:36px;background:linear-gradient(90deg,#176bff,#00c8e8);box-shadow:0 0 12px #45b7ff66}
+.panel{display:none;animation:appear .45s ease}.panel.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:42px;min-height:540px;padding:34px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #b9dcff;background:#e7f4ff;color:#176bff;padding:8px 14px;border-radius:99px;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px}
+h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.13}
+h1{font-size:clamp(42px,6.2vw,76px);font-weight:800;letter-spacing:-.055em;margin-bottom:22px;color:var(--navy)}
+.gradient{background:linear-gradient(100deg,#176bff 5%,#00a9e9 55%,#745dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;color:#5e7194;max-width:650px;margin-bottom:27px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:1px solid transparent;border-radius:14px;padding:13px 19px;font:800 13px "DM Sans";cursor:pointer;transition:.2s}
+.primary{background:linear-gradient(110deg,#176bff,#279eff);color:white;box-shadow:0 12px 27px #176bff3d}
+.primary:hover{transform:translateY(-3px);box-shadow:0 16px 34px #176bff55}
+.secondary{background:#fff;color:#176bff;border-color:#bcd9fb;box-shadow:0 6px 18px #123f7510}.secondary:hover{background:#edf6ff}
+.art{border:1px solid #c2e0ff;border-radius:34px;background:linear-gradient(145deg,#e7f5ff,#fff 48%,#e2fbff);padding:20px;box-shadow:0 28px 70px #176bff20;position:relative;overflow:hidden}
+.art:before{content:"";position:absolute;width:330px;height:330px;background:radial-gradient(circle,#79d7ff77,transparent 68%);border-radius:50%;top:0;left:20%}
+.art:after{content:"";position:absolute;inset:12px;border:1px solid #fff;border-radius:26px;pointer-events:none}
+.art svg{width:100%;height:auto;display:block;position:relative;z-index:1}
+.art-caption{display:flex;justify-content:space-between;gap:12px;color:#59759b;font-size:12px;border-top:1px solid #cfe5fa;padding:13px 5px 0;margin-top:8px;position:relative;z-index:2}
+.tag{color:#176bff;font-size:10px;font-weight:900;letter-spacing:.1em}
+.section-head{margin-bottom:27px}.kicker{color:#176bff;font:900 11px Manrope;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px;display:block}
+h2{font-size:clamp(30px,4.5vw,48px);margin-bottom:14px;letter-spacing:-.04em;color:var(--navy)}
+.section-lead{color:#5e7194;max-width:850px;font-size:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:rgba(255,255,255,.92);border:1px solid #d9e8fb;border-radius:var(--r);padding:25px;transition:.25s;box-shadow:0 12px 32px #164d8810;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,#176bff,#00c8e8,#8b6cff);opacity:.85}
+.card:hover{transform:translateY(-5px);border-color:#9bcaff;box-shadow:0 22px 45px #176bff1c}
+.icon{width:49px;height:49px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,#e3f1ff,#d9fbff);color:#176bff;font-size:23px;margin-bottom:16px;box-shadow:inset 0 0 0 1px #c4e2ff}
+.card h3{font-size:18px;margin-bottom:10px;color:var(--navy)}.card p{color:#607493;font-size:14px}
+.callout{margin-top:21px;border:1px solid #a9d5ff;background:linear-gradient(110deg,#e6f3ff,#e8fbff);border-radius:19px;padding:18px 21px;color:#36577e;box-shadow:0 10px 25px #176bff0c}
+.callout strong{color:#176bff}
+.stat{font:800 clamp(38px,5vw,56px) Manrope;color:#176bff;line-height:1.1;margin-bottom:11px}
+.stat small{font:700 13px "DM Sans";color:#607493;display:block;margin-top:10px}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch}
+.list{display:grid;gap:10px;margin-top:14px}.list li{list-style:none;background:#f1f7ff;border:1px solid #dfebfa;padding:13px 15px;border-radius:13px;color:#405b80;font-size:14px}
+.list li:before{content:"✦";color:#1683ff;margin-right:10px}
+.quote{font:800 25px Manrope;color:#14376b;line-height:1.45}
+.step-nav{margin-top:32px;padding-top:21px;border-top:1px solid #d7e6f8;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hint{font-size:13px;color:#7890af}
+footer{border-top:1px solid #d8e8fa;background:linear-gradient(120deg,#0d2e69,#1455a8 55%,#087fae);padding:34px 20px;text-align:center;color:#d4eaff}
+footer strong{display:block;color:white;font:900 15px Manrope;letter-spacing:.1em;margin-bottom:7px}
+footer p{font-size:13px}
+.backtop{position:fixed;right:18px;bottom:18px;border:0;background:linear-gradient(135deg,#176bff,#00c8e8);color:white;width:48px;height:48px;border-radius:16px;font-size:22px;cursor:pointer;box-shadow:0 10px 25px #176bff55;transform:rotate(-3deg)}
+a{color:#176bff;font-weight:700;text-decoration-thickness:1px;text-underline-offset:3px}
+@media(max-width:900px){.links{display:none}.menu{display:block}.hero,.split{grid-template-columns:1fr}.hero{gap:28px;padding:20px 0}.art{max-width:680px}.grid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){main{padding:18px 15px 55px}.nav{padding:11px 15px}.toolbar{padding:11px 12px}.grid3,.grid2{grid-template-columns:1fr}.card{padding:21px}.lead{font-size:15px}.art{padding:11px;border-radius:25px}.step-nav .btn{flex:1}.hint{width:100%;order:3}.quote{font-size:21px}.brand{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header>
+ <div class="nav">
+  <button class="brand" data-go="0"><span class="brand-mark">✦</span> CONEXIÓN CONSCIENTE</button>
+  <nav><ul class="links" id="links">
+   <li><button class="active" data-go="0">Inicio</button></li><li><button data-go="1">¿Qué son?</button></li><li><button data-go="2">Influencia</button></li><li><button data-go="3">Beneficios</button></li><li><button data-go="4">Riesgos</button></li><li><button data-go="5">Datos</button></li><li><button data-go="6">Ecuador</button></li><li><button data-go="7">Uso saludable</button></li><li><button data-go="8">Conclusión</button></li>
+  </ul></nav>
+  <button class="menu" id="menu" aria-label="Abrir menú" aria-expanded="false">☰</button>
+ </div>
+ <div class="drawer" id="drawer">
+  <button class="active" data-go="0">Inicio</button><button data-go="1">1. ¿Qué son las redes sociales?</button><button data-go="2">2. Influencia en los jóvenes</button><button data-go="3">3. Beneficios</button><button data-go="4">4. Riesgos y desafíos</button><button data-go="5">5. Datos y evidencia</button><button data-go="6">6. Contexto en Ecuador</button><button data-go="7">7. Uso saludable</button><button data-go="8">8. Conclusión y fuentes</button>
+ </div>
+</header>
+<main>
+ <div class="toolbar"><span class="counter" id="counter">APARTADO 1 DE 9 · PORTADA</span><div class="dots" id="dots" aria-hidden="true"></div></div>
+
+ <section class="panel active" data-label="PORTADA">
+  <div class="hero">
+   <div>
+    <span class="eyebrow">Proyecto escolar · Bienestar digital</span>
+    <h1><span class="gradient">REDES SOCIALES</span><br>Y SALUD MENTAL DE LOS JÓVENES</h1>
+    <p class="lead">¿Cómo influyen las plataformas digitales en nuestras emociones, relaciones y autoestima? Una mirada equilibrada para aprender a conectarnos sin desconectarnos de nosotros mismos.</p>
+    <div class="actions"><button class="btn primary" data-next>Comenzar recorrido →</button><button class="btn secondary" data-go="5">Ver datos importantes</button></div>
+   </div>
+   <div class="art">
+    <svg viewBox="0 0 600 430" role="img" aria-label="Ilustración de un teléfono rodeado de conexiones digitales">
+     <defs><linearGradient id="phone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#43b9ff"/><stop offset="1" stop-color="#6be5e5"/></linearGradient><radialGradient id="halo"><stop stop-color="#3ebcff" stop-opacity=".35"/><stop offset="1" stop-color="#3ebcff" stop-opacity="0"/></radialGradient></defs>
+     <circle cx="300" cy="210" r="190" fill="url(#halo)"/>
+     <g fill="none" stroke="#54caff" stroke-opacity=".6" stroke-width="2"><path d="M300 205L115 95M300 205L485 90M300 205L90 315M300 205L505 325M300 205L300 35"/><circle cx="300" cy="205" r="155" stroke-dasharray="7 10"/></g>
+     <g fill="#123f68" stroke="#72ddff" stroke-width="2"><circle cx="115" cy="95" r="34"/><circle cx="485" cy="90" r="34"/><circle cx="90" cy="315" r="34"/><circle cx="505" cy="325" r="34"/><circle cx="300" cy="35" r="28"/></g>
+     <g fill="#baf4ff" font-family="Arial" font-size="25" text-anchor="middle"><text x="115" y="104">♡</text><text x="485" y="99">☏</text><text x="90" y="324">☺</text><text x="505" y="334">✉</text><text x="300" y="44">✦</text></g>
+     <rect x="220" y="65" width="160" height="290" rx="28" fill="#071a32" stroke="url(#phone)" stroke-width="5"/>
+     <rect x="234" y="91" width="132" height="235" rx="15" fill="#10375d"/>
+     <rect x="272" y="77" width="56" height="5" rx="3" fill="#78dfff"/>
+     <circle cx="300" cy="175" r="42" fill="#1c6391"/><circle cx="300" cy="175" r="27" fill="#72dff5"/>
+     <path d="M280 176q20-26 40 0q-20 29-40 0" fill="#0b3457"/>
+     <rect x="255" y="237" width="90" height="9" rx="5" fill="#9ceaff"/><rect x="255" y="257" width="72" height="7" rx="4" fill="#5c9fc8"/><rect x="255" y="273" width="82" height="7" rx="4" fill="#5c9fc8"/>
+     <circle cx="300" cy="340" r="6" fill="#8deaff"/>
+     <g fill="#8deaff"><circle cx="180" cy="180" r="4"/><circle cx="420" cy="185" r="5"/><circle cx="190" cy="270" r="4"/><circle cx="415" cy="275" r="4"/></g>
+    </svg>
+    <div class="art-caption"><span>Conectados con el mundo, atentos a nuestro bienestar.</span><span class="tag">EQUILIBRIO DIGITAL</span></div>
+   </div>
+  </div>
+  <div class="step-nav"><span class="hint">Explora cada tema con los botones de navegación.</span><button class="btn primary" data-next>Siguiente apartado →</button></div>
+ </section>
+
+ <section class="panel" data-label="¿QUÉ SON?">
+  <div class="section-head"><span class="kicker">01 · Conceptos básicos</span><h2>¿Qué son las redes sociales?</h2><p class="section-lead">Son plataformas digitales que permiten crear perfiles, compartir contenido, comunicarse y formar comunidades a través de internet.</p></div>
+  <div class="grid3">
+   <article class="card"><div class="icon">◎</div><h3>Comunicación</h3><p>Facilitan conversar con amigos, familiares y compañeros, incluso cuando están lejos.</p></article>
+   <article class="card"><div class="icon">▧</div><h3>Contenido</h3><p>Permiten publicar fotos, videos, ideas, música, noticias y proyectos personales.</p></article>
+   <article class="card"><div class="icon">♧</div><h3>Comunidades</h3><p>Ayudan a encontrar personas con intereses parecidos y espacios para aprender y colaborar.</p></article>
+  </div>
+  <div class="callout"><strong>Idea clave:</strong> las redes sociales son herramientas. Su efecto depende del contenido que vemos, de cómo las usamos y de las circunstancias de cada persona.</div>
+  <div class="step-nav"><button class="btn secondary" data-prev>← Anterior</button><span class="hint">Sigue para conocer su influencia en la vida diaria.</span><button class="btn primary" data-next>Siguiente →</button></div>
+ </section>
+
+ <section class="panel" data-label="INFLUENCIA">
+  <div class="section-head"><span class="kicker">02 · Vida cotidiana</span><h2>¿Cómo influyen en los jóvenes?</h2><p class="section-lead">Durante la adolescencia se desarrollan la identidad, la autoestima y las relaciones sociales. Por eso, las experiencias digitales pueden influir en el bienestar emocional.</p></div>
+  <div class="split">
+   <article class="card"><div class="icon">☼</div><h3>La parte positiva</h3><p>Un mensaje de apoyo, una comunidad respetuosa o contenido educativo pueden generar conexión, motivación y sentido de pertenencia.</p><ul class="list"><li>Expresar ideas y creatividad.</li><li>Mantener contacto con personas importantes.</li><li>Descubrir información y oportunidades.</li></ul></article>
+   <article class="card"><div class="icon">◌</div><h3>La parte que requiere atención</h3><p>La comparación constante, los comentarios hirientes o la presión por recibir aprobación pueden afectar cómo una persona se siente consigo misma.</p><ul class="list"><li>Compararse con publicaciones idealizadas.</li><li>Sentir presión por responder de inmediato.</li><li>Distraerse de actividades importantes.</li></ul></article>
+  </div>
+  <div class="callout">No todas las personas viven las redes de la misma manera. Importan la edad, el entorno, el tipo de contenido y el apoyo que cada joven tiene fuera de internet.</div>
+  <div class="step-nav"><button class="btn secondary" data-prev>← Anterior</button><span class="hint">Un uso equilibrado también puede aportar oportunidades.</span><button class="btn primary" data-next>Siguiente →</button></div>
+ </section>
+
+ <section class="panel" data-label="BENEFICIOS">
+  <div class="section-head"><span class="kicker">03 · Oportunidades</span><h2>Beneficios de las redes sociales</h2><p class="section-lead">Cuando se utilizan con intención y cuidado, pueden convertirse en espacios para aprender, compartir y fortalecer vínculos.</p></div>
+  <div class="grid3">
+   <article class="card"><div class="icon">⌘</div><h3>Aprendizaje</h3><p>Videos educativos, comunidades de estudio y recursos digitales pueden complementar las clases.</p></article>
+   <article class="card"><div class="icon">♡</div><h3>Apoyo social</h3><p>Permiten mantener conversaciones, recibir ánimo y sentirse acompañado por personas de confianza.</p></article>
+   <article class="card"><div class="icon">✎</div><h3>Creatividad</h3><p>Ofrecen herramientas para compartir arte, fotografía, música, ideas y proyectos.</p></article>
+   <article class="card"><div class="icon">🌐</div><h3>Conocer otras realidades</h3><p>Ayudan a descubrir culturas, experiencias y puntos de vista diferentes.</p></article>
+   <article class="card"><div class="icon">↗</div><h3>Participación</h3><p>Facilitan difundir iniciativas positivas y participar en actividades de la comunidad.</p></article>
+   <article class="card"><div class="icon">✦</div><h3>Expresión personal</h3><p>Pueden ser un espacio para mostrar intereses y encontrar personas con gustos similares.</p></article>
+  </div>
+  <div class="step-nav"><button class="btn secondary" data-prev>← Anterior</button><span class="hint">También es importante reconocer los desafíos.</span><button class="btn primary" data-next>Siguiente →</button></div>
+ </section>
+
+ <section class="panel" data-label="RIESGOS">
+  <div class="section-head"><span class="kicker">04 · Desafíos digitales</span><h2>Riesgos y desafíos</h2><p class="section-lead">No se trata de tener miedo a la tecnología, sino de identificar situaciones que pueden afectar el descanso, las emociones y la convivencia.</p></div>
+  <div class="grid2">
+   <article class="card"><div class="icon">◷</div><h3>Uso sin límites</h3><p>Pasar demasiado tiempo conectado puede quitar espacio al sueño, al estudio, al movimiento y a las actividades presenciales.</p></article>
+   <article class="card"><div class="icon">⇄</div><h3>Comparación social</h3><p>Las publicaciones suelen mostrar momentos seleccionados. Comparar la vida propia con esas imágenes puede generar expectativas poco realistas.</p></article>
+   <article class="card"><div class="icon">☁</div><h3>Ciberacoso</h3><p>Los insultos, la exclusión o la difusión de contenido sin permiso pueden causar malestar. Es importante pedir apoyo y reportar la situación.</p></article>
+   <article class="card"><div class="icon">◉</div><h3>Privacidad y desinformación</h3><p>No todo lo que aparece en internet es verdadero ni seguro. Compartir datos personales puede traer problemas.</p></article>
+  </div>
+  <div class="callout"><strong>Recuerda:</strong> si una experiencia en línea te preocupa o te hace sentir mal, habla con un adulto de confianza, un familiar o un orientador de tu institución.</div>
+  <div class="step-nav"><button class="btn secondary" data-prev>← Anterior</button><span class="hint">Veamos qué dice la evidencia disponible.</span><button class="btn primary" data-next>Siguiente →</button></div>
+ </section>
+
+ <section class="panel" data-label="DATOS Y EVIDENCIA">
+  <div class="section-head"><span class="kicker">05 · Investigación</span><h2>Datos y evidencia</h2><p class="section-lead">Algunos estudios han encontrado asociaciones entre el uso de redes y el bienestar adolescente. Las cifras deben leerse con contexto: no describen a todos los jóvenes ni prueban por sí solas una causa.</p></div>
+  <div class="grid3">
+   <article class="card"><div class="stat">95 %<small>de jóvenes de 13 a 17 años</small></div><p>En datos citados por el informe del Cirujano General de Estados Unidos (2023), hasta el 95 % reportó usar alguna plataforma social.</p></article>
+   <article class="card"><div class="stat">3 h<small>al día o más</small></div><p>El mismo informe señala que superar tres horas diarias se asoció con el doble de riesgo de problemas de salud mental en los estudios citados.</p></article>
+   <article class="card"><div class="stat">7 % → 11 %<small>entre 2018 y 2022</small></div><p>La OMS Europa informó que el uso problemático de redes entre adolescentes encuestados aumentó del 7 % al 11 %.</p></article>
+  </div>
+  <div class="callout"><strong>Importante:</strong> son resultados de investigaciones realizadas en poblaciones y lugares específicos. No deben interpretarse como estadísticas exclusivas de Ecuador ni como una regla para cada persona.</div>
+  <div class="step-nav"><button class="btn secondary" data-prev>← Anterior</button><span class="hint">Ahora revisemos el contexto ecuatoriano.</span><button class="btn primary" data-next>Siguiente →</button></div>
+ </section>
+
+ <section class="panel" data-label="ECUADOR">
+  <div class="section-head"><span class="kicker">06 · Nuestro entorno</span><h2>Redes sociales y jóvenes en Ecuador</h2><p class="section-lead">En Ecuador, como en otros países, los teléfonos y las plataformas digitales forman parte de la comunicación, el entretenimiento y el aprendizaje de muchos estudiantes.</p></div>
+  <div class="split">
+   <article class="card"><div class="icon">🇪🇨</div><h3>Oportunidades</h3><ul class="list"><li>Compartir tareas y materiales educativos.</li><li>Promover emprendimientos y proyectos juveniles.</li><li>Difundir campañas de convivencia y bienestar.</li><li>Mantener contacto con familiares y amistades.</li></ul></article>
+   <article class="card"><div class="icon">⌖</div><h3>Aspectos que debemos fortalecer</h3><ul class="list"><li>Educación sobre privacidad y seguridad digital.</li><li>Respeto y responsabilidad al comentar o publicar.</li><li>Verificación de noticias antes de compartirlas.</li><li>Acceso a orientación y apoyo cuando sea necesario.</li></ul></article>
+  </div>
+  <div class="callout">En las instituciones educativas y las familias se puede fomentar un diálogo abierto sobre tecnología, respeto en línea y hábitos saludables, sin juzgar a los jóvenes.</div>
+  <div class="step-nav"><button class="btn secondary" data-prev>← Anterior</button><span class="hint">Pequeños hábitos pueden marcar una diferencia.</span><button class="btn primary" data-next>Siguiente →</button></div>
+ </section>
+
+ <section class="panel" data-label="USO SALUDABLE">
+  <div class="section-head"><span class="kicker">07 · Hábitos positivos</span><h2>¿Cómo usar las redes de forma saludable?</h2><p class="section-lead">El objetivo no es abandonar la tecnología, sino mantener el control sobre cómo y para qué la utilizamos.</p></div>
+  <div class="grid2">
+   <article class="card"><div class="icon">⏱</div><h3>Organiza tu tiempo</h3><p>Establece momentos para revisar las redes y deja espacios libres de pantalla para descansar, estudiar y compartir.</p></article>
+   <article class="card"><div class="icon">☾</div><h3>Cuida tu descanso</h3><p>Procura desconectarte antes de dormir y evita que las notificaciones interrumpan tu descanso.</p></article>
+   <article class="card"><div class="icon">♡</div><h3>Elige contenido positivo</h3><p>Sigue cuentas que enseñen, inspiren y respeten. Silencia o bloquea contenidos que te hagan sentir incómodo.</p></article>
+   <article class="card"><div class="icon">♧</div><h3>Protege tu privacidad</h3><p>Revisa quién puede ver tus publicaciones y evita compartir información personal o ubicación.</p></article>
+   <article class="card"><div class="icon">☻</div><h3>Conserva vínculos presenciales</h3><p>Dedica tiempo a conversar cara a cara, practicar deportes y disfrutar actividades fuera de internet.</p></article>
+   <article class="card"><div class="icon">✉</div><h3>Pide apoyo</h3><p>Si algo en línea te preocupa, conversa con una persona adulta de confianza o con el orientador escolar.</p></article>
+  </div>
+  <div class="callout"><strong>Mini compromiso:</strong> antes de publicar, piensa si el contenido es respetuoso, verdadero y seguro para ti y para los demás.</div>
+  <div class="step-nav"><button class="btn secondary" data-prev>← Anterior</button><span class="hint">Llegamos a la reflexión final.</span><button class="btn primary" data-next>Siguiente →</button></div>
+ </section>
+
+ <section class="panel" data-label="CONCLUSIÓN Y FUENTES">
+  <div class="section-head"><span class="kicker">08 · Reflexión final</span><h2>La conexión también necesita equilibrio</h2><p class="section-lead">Las redes sociales pueden acercarnos, enseñarnos y darnos espacios para expresarnos. Sin embargo, debemos utilizarlas con responsabilidad y recordar que nuestro bienestar no depende de las reacciones o los comentarios que recibimos.</p></div>
+  <div class="card">
+   <p class="quote">“La mejor conexión es la que nos permite estar cerca de los demás sin alejarnos de nosotros mismos”.</p>
+   <p style="color:var(--muted);margin-top:15px">Como jóvenes, podemos construir espacios digitales más respetuosos: pensar antes de publicar, cuidar nuestra privacidad, equilibrar el tiempo en pantalla y pedir ayuda cuando la necesitemos.</p>
+  </div>
+  <div class="section-head" style="margin-top:28px;margin-bottom:14px"><span class="kicker">Fuentes de información</span><h2 style="font-size:25px">Para profundizar</h2></div>
+  <div class="card">
+   <ul class="list">
+    <li>Organización Mundial de la Salud (2024). <a href="https://www.who.int/news/item/06-02-2024-announcement--who-meeting-report-released-on-mental-health-content-that-supports-young-people" target="_blank" rel="noopener">Contenido de salud mental en línea para jóvenes.</a></li>
+    <li>OMS Europa (2024). <a href="https://www.who.int/europe/news-room/25-09-2024-teens--screens-and-mental-health" target="_blank" rel="noopener">Adolescentes, pantallas y salud mental.</a></li>
+    <li>UNICEF. <a href="https://www.unicef.org/adolescentmentalhealthhub/highlights/social-media" target="_blank" rel="noopener">Redes sociales y salud mental adolescente.</a></li>
+    <li>American Psychological Association (2023). <a href="https://www.apa.org/topics/social-media-internet/health-advisory-adolescent-social-media-use" target="_blank" rel="noopener">Consejos sobre el uso de redes sociales en la adolescencia.</a></li>
+   </ul>
+  </div>
+  <div class="step-nav"><button class="btn secondary" data-prev>← Anterior</button><span class="hint">Gracias por explorar este proyecto.</span><button class="btn primary" data-go="0">Volver al inicio ↗</button></div>
+ </section>
+</main>
+<footer><strong>CONEXIÓN CONSCIENTE</strong><p>Proyecto escolar · Redes sociales y salud mental de los jóvenes</p><p style="margin-top:6px">Informarnos, respetarnos y conectarnos con equilibrio.</p></footer>
+<button class="backtop" id="top" aria-label="Volver arriba">↑</button>
+<script>
+const panels=[...document.querySelectorAll('.panel')], counter=document.getElementById('counter'), progress=document.getElementById('progress'), dots=document.getElementById('dots'), drawer=document.getElementById('drawer'), menu=document.getElementById('menu');
+let current=0;
+panels.forEach((_,i)=>{const s=document.createElement('span');if(i===0)s.className='active';dots.appendChild(s)});
+function show(i){
+ current=Math.max(0,Math.min(panels.length-1,i));
+ panels.forEach((p,n)=>p.classList.toggle('active',n===current));
+ document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('active',Number(b.dataset.go)===current));
+ dots.querySelectorAll('span').forEach((d,n)=>d.classList.toggle('active',n===current));
+ counter.textContent=`APARTADO ${current+1} DE ${panels.length} · ${panels[current].dataset.label}`;
+ progress.style.width=((current+1)/panels.length*100)+'%';
+ drawer.classList.remove('open');menu.setAttribute('aria-expanded','false');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.addEventListener('click',e=>{
+ const go=e.target.closest('[data-go]'),next=e.target.closest('[data-next]'),prev=e.target.closest('[data-prev]');
+ if(go)show(Number(go.dataset.go));else if(next)show(current+1);else if(prev)show(current-1);
+});
+menu.addEventListener('click',()=>{const open=drawer.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+document.getElementById('top').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&current<panels.length-1)show(current+1);if(e.key==='ArrowLeft'&&current>0)show(current-1);});
+</script>
+</body>
+</html>
